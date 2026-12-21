@@ -2,7 +2,7 @@ import content from '../../public/content.json' with { type: 'json' };
 
 const VOICE = 'Algieba';
 const LANGUAGE = 'pt-BR';
-const STYLE = 'natural male Brazilian Portuguese audiobook narrator; warm, smooth, mature, unhurried, expressive, clear articulation, gentle pauses';
+const STYLE = 'warm, expressive male Brazilian Portuguese audiobook storyteller; mature, smooth and conversational, natural rhythm, varied intonation, clear articulation, gentle pauses, unhurried delivery';
 const taskCache = globalThis.__carismaSpeechTaskCache ?? (globalThis.__carismaSpeechTaskCache = new Map());
 
 function normalizeDisplay(text) {
@@ -12,10 +12,15 @@ function normalizeDisplay(text) {
 function prepareNarration(text) {
   return text
     .replace(/\b\d+(?:[.\-]\d+)+[.:;]?\s+/g, '')
-    .replace(/(^|\s)\d+\s+(?=(?:INTRODUÇÃO|PONTOS FUNDAMENTAIS|CARISMA|MÍSTICA|ESPIRITUALIDADE|CONCLUSÕES|BIBLIOGRAFIA)\b)/gi, '$1')
-    .replace(/([”’"])\s*\d{1,2}(?=\s*[.,;])/g, '$1')
+    .replace(/(^|\s)\d+(?:[.\-]\d+)*[.:;]?\s+(?=(?:INTRODUÇÃO|PONTOS FUNDAMENTAIS|CARISMA|MÍSTICA|ESPIRITUALIDADE|CONCLUSÕES|BIBLIOGRAFIA)\b)/gi, '$1')
+    .replace(/([”’\"])\s*\d{1,2}[.,;]?/g, '$1')
     .replace(/([A-Za-zÀ-ÿ])\d{1,2}(?=\s*[:,.;])/g, '$1')
     .replace(/(^|\s)\d{1,2}(?=(?:No Brasil|Para efeito|Malroux|Equipes de Nossa Senhora))/g, '$1')
+    .replace(/(?:n[.º°o]?\s*)?\d+(?:[.,/:-]\d+)*(?:\s?(?:%|º|ª|°))?/gi, ' ')
+    .replace(/[ºª°]/g, ' ')
+    .replace(/\s+([,;:])/g, ' ')
+    .replace(/\s+([.!?])/g, '$1')
+    .replace(/([([{])\s*([)\]}])/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
 }

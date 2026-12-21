@@ -29,11 +29,17 @@ function prepareNarration(text) {
   let result = text;
   // Technical section numbering stays visible in the edition, but is silent in narration.
   result = result.replace(/\b\d+(?:[.\-]\d+)+[.:;]?\s+/g, '');
-  result = result.replace(/(^|\s)\d+\s+(?=(?:INTRODUÇÃO|PONTOS FUNDAMENTAIS|CARISMA|MÍSTICA|ESPIRITUALIDADE|CONCLUSÕES|BIBLIOGRAFIA)\b)/gi, '$1');
+  result = result.replace(/(^|\s)\d+(?:[.\-]\d+)*[.:;]?\s+(?=(?:INTRODUÇÃO|PONTOS FUNDAMENTAIS|CARISMA|MÍSTICA|ESPIRITUALIDADE|CONCLUSÕES|BIBLIOGRAFIA)\b)/gi, '$1');
   // Footnote markers attached to words, closing quotes or punctuation are editorial, not prose.
-  result = result.replace(/([”’"])\s*\d{1,2}(?=\s*[.,;])/g, '$1');
+  result = result.replace(/([”’"])\s*\d{1,2}[.,;]?/g, '$1');
   result = result.replace(/([A-Za-zÀ-ÿ])\d{1,2}(?=\s*[:,.;])/g, '$1');
   result = result.replace(/(^|\s)\d{1,2}(?=(?:No Brasil|Para efeito|Malroux|Equipes de Nossa Senhora))/g, '$1');
+  // Numeric values, dates, percentages and ordinal markers stay visible, but are omitted from speech.
+  result = result.replace(/(?:n[.º°o]?\s*)?\d+(?:[.,/:-]\d+)*(?:\s?(?:%|º|ª|°))?/gi, ' ');
+  result = result.replace(/[ºª°]/g, ' ');
+  result = result.replace(/\s+([,;:])/g, ' ');
+  result = result.replace(/\s+([.!?])/g, '$1');
+  result = result.replace(/([([{])\s*([)\]}])/g, ' ');
   result = result.replace(/\s+/g, ' ').trim();
   return result;
 }
@@ -169,7 +175,10 @@ function updateTimeLabels() {
 
 function chooseVoice() {
   if (!state.voices.length) return null;
-  return state.voices.find((voice) => voice.lang.toLowerCase() === 'pt-br') || state.voices.find((voice) => voice.lang.toLowerCase().startsWith('pt')) || null;
+  const candidates = state.voices.filter((voice) => voice.lang.toLowerCase() === 'pt-br');
+  const portugueseVoices = candidates.length ? candidates : state.voices.filter((voice) => voice.lang.toLowerCase().startsWith('pt'));
+  const naturalName = /(online|neural|natural|google|microsoft|francisca|antonio|luciana|brasil)/i;
+  return portugueseVoices.sort((a, b) => Number(naturalName.test(b.name)) - Number(naturalName.test(a.name)))[0] || null;
 }
 
 function updateVoiceNotice() {
@@ -207,7 +216,8 @@ function playLocalCurrent() {
   window.speechSynthesis.cancel();
   const utterance = new SpeechSynthesisUtterance(item.narration);
   utterance.lang = 'pt-BR';
-  utterance.rate = state.speed;
+  utterance.rate = state.speed * 0.94;
+  utterance.pitch = 0.96;
   utterance.volume = state.volume;
   const voice = chooseVoice();
   if (voice) utterance.voice = voice;
