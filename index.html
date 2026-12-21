@@ -3,16 +3,116 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f6f3eb" />
-    <meta name="description" content="Leia e ouça Carisma, Mística e Espiritualidade — documento das Equipes de Nossa Senhora." />
-    <title>Carisma, Mística e Espiritualidade · Audiolivro</title>
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <meta name="theme-color" content="#101a2e" />
+    <meta name="description" content="Uma experiência de leitura e escuta para Carisma, Mística e Espiritualidade." />
+    <title>Carisma, Mística e Espiritualidade</title>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <div class="opening" id="opening" aria-label="Abertura do livro" role="dialog" aria-modal="true">
+      <div class="opening__glow"></div>
+      <div class="opening__content">
+        <div class="book" aria-hidden="true">
+          <div class="book__cover book__cover--back"></div>
+          <div class="book__pages book__pages--left"></div>
+          <div class="book__pages book__pages--right"></div>
+          <div class="book__cover book__cover--front">
+            <span class="book__sigil">✦</span>
+            <span class="book__small">DOCUMENTO DE FORMAÇÃO</span>
+            <strong>Carisma,<br />Mística e<br />Espiritualidade</strong>
+            <span class="book__rule"></span>
+            <span class="book__small">EQUIPES DE NOSSA SENHORA</span>
+          </div>
+        </div>
+        <p class="opening__eyebrow">um livro para ler e escutar</p>
+        <h1>Carisma, Mística<br /><em>e Espiritualidade</em></h1>
+        <p class="opening__hint">Uma experiência de leitura serena, fiel ao documento original.</p>
+        <button class="button button--light" id="enterBook" type="button">Abrir o livro <span aria-hidden="true">→</span></button>
+        <button class="opening__skip" id="skipOpening" type="button">Pular abertura</button>
+      </div>
+    </div>
+
+    <div class="page-shell" id="appShell" aria-hidden="true">
+      <header class="site-header">
+        <a class="brand" href="#top" aria-label="Voltar ao início">
+          <span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span><b>Carisma</b><small>mística & espiritualidade</small></span>
+        </a>
+        <div class="header__meta">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="headerStatus">Leitura em ritmo próprio</span>
+          <button class="icon-button" id="reduceMotion" type="button" aria-pressed="false" title="Alternar animações reduzidas">◌<span class="sr-only">Reduzir animações</span></button>
+        </div>
+      </header>
+
+      <div class="reading-progress" aria-hidden="true"><span id="readingProgressBar"></span></div>
+
+      <main id="top">
+        <section class="hero section-reveal">
+          <div class="hero__copy">
+            <p class="eyebrow">DOCUMENTO DE FORMAÇÃO · LEITURA E ESCUTA</p>
+            <h2>Uma pausa para<br /><em>compreender juntos.</em></h2>
+            <p class="hero__lead">Entre no texto com calma. Leia no seu ritmo ou deixe que uma voz neural madura e expressiva acompanhe cada passagem.</p>
+            <div class="hero__actions">
+              <button class="button button--wine" id="resumeReading" type="button">Continuar leitura <span aria-hidden="true">→</span></button>
+              <button class="text-button" id="startFromBeginning" type="button">Começar do início</button>
+            </div>
+          </div>
+          <div class="hero__note">
+            <span class="hero__note-mark">“</span>
+            <p>O Carisma (dom) comporta um Ser (vocação) e um Fazer (missão) impulsionados pela Mística.</p>
+            <span class="hero__note-caption">— Conclusões do presente documento</span>
+          </div>
+        </section>
+
+        <section class="reader-layout" aria-label="Leitor do documento">
+          <aside class="chapter-rail" aria-label="Capítulos">
+            <div class="rail__label">NESTE LIVRO</div>
+            <nav id="chapterNav"></nav>
+            <div class="rail__footer">
+              <span class="rail__line"></span>
+              <p><strong id="chapterCount">7</strong> capítulos<br /><span id="wordCount">—</span> palavras</p>
+            </div>
+          </aside>
+
+          <article class="reader" id="readerContent">
+            <div class="reader__intro section-reveal">
+              <span class="reader__kicker">EDIÇÃO DE LEITURA</span>
+              <p>O índice e as informações editoriais preliminares foram retirados da experiência principal. Aqui começa o conteúdo do documento, diretamente na Introdução.</p>
+            </div>
+            <div id="chapters"></div>
+            <footer class="reader__footer">
+              <span class="brand__mark brand__mark--small" aria-hidden="true"><i></i><i></i><i></i></span>
+              <p>Conteúdo tratado a partir das páginas 3 a 24 do PDF original.<br />Documento de uso interno do Movimento das Equipes de Nossa Senhora.</p>
+            </footer>
+          </article>
+        </section>
+      </main>
+
+      <div class="player-space" aria-hidden="true"></div>
+      <section class="player" aria-label="Player de narração">
+        <div class="player__inner">
+          <div class="player__chapter">
+            <span class="player__live"><i></i> AGORA</span>
+            <strong id="playerChapter">Introdução</strong>
+            <span id="playerProgressLabel">Pronto para ouvir</span>
+          </div>
+          <div class="player__controls">
+            <button class="player-button player-button--secondary" id="backParagraph" type="button" title="Voltar um trecho">↶<span class="sr-only">Voltar um trecho</span></button>
+            <button class="player-button player-button--main" id="playPause" type="button" aria-label="Reproduzir">▶</button>
+            <button class="player-button player-button--secondary" id="forwardParagraph" type="button" title="Avançar um trecho">↷<span class="sr-only">Avançar um trecho</span></button>
+          </div>
+          <div class="player__timeline">
+            <div class="timeline__times"><span id="elapsedTime">00:00</span><span id="remainingTime">—</span></div>
+            <input id="audioProgress" type="range" min="0" max="100" value="0" aria-label="Progresso estimado da narração" />
+          </div>
+          <div class="player__options">
+            <label class="select-label">Velocidade <select id="speedSelect" aria-label="Velocidade da narração"><option value="0.8">0,8×</option><option value="1" selected>1×</option><option value="1.15">1,15×</option><option value="1.3">1,3×</option><option value="1.5">1,5×</option></select></label>
+            <label class="volume-label" title="Volume da narração"><span aria-hidden="true">◖</span><input id="volumeRange" type="range" min="0" max="1" step="0.05" value="1" aria-label="Volume" /></label>
+          </div>
+        </div>
+        <div class="player__notice" id="voiceNotice"><span class="notice__icon">◌</span><span><strong>Verificando a narração neural.</strong> O site está preparando a voz do livro.</span></div>
+      </section>
+    </div>
+    <script type="module" src="/src/main.js"></script>
   </body>
 </html>

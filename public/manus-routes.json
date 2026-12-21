@@ -1,1 +1,8 @@
-{"routes":[{"path":"/","title":"Audiolivro — Carisma, Mística e Espiritualidade"}]}
+{
+  "routes": [
+    {
+      "path": "/",
+      "title": "Carisma, Mística e Espiritualidade"
+    }
+  ]
+}

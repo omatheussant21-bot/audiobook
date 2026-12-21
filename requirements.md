@@ -1,9 +1,11 @@
 # Requisitos do produto
 
-O site apresenta em português o documento enviado “Carisma, Mística e Espiritualidade”, das Equipes de Nossa Senhora. A Introdução permanece como primeiro capítulo; o índice foi removido da navegação e da narração. As referências bibliográficas seguem disponíveis no final.
-
-A leitura oferece texto, busca, realce do trecho acompanhado, reprodução, pausa, retomada, navegação por capítulos e parágrafos, escolha entre vozes do navegador, velocidade ajustável e controles acessíveis. O padrão privilegia uma leitura mais pausada e seleciona português do Brasil quando houver uma voz local compatível.
-
-O navegador sintetiza a voz no dispositivo; o timbre, a naturalidade e a disponibilidade dependem das vozes instaladas no sistema. Não há chave do ElevenLabs configurada e a geração de uma voz pronta falhou, portanto o site não promete uma locução externa específica nem imitação de uma pessoa real.
-
-Busca, preferências de leitura e progresso ficam localmente no navegador, sem conta ou envio do texto para serviço externo. O site identifica a origem do documento e preserva a observação de uso interno do Movimento. Não publicar sem pedido explícito.
+- O site inicia diretamente na Introdução; índice e páginas editoriais preliminares não entram na experiência principal.
+- Todo o texto da Introdução à Bibliografia permanece disponível, sem resumo ou invenção.
+- Capítulos: Introdução; Pontos Fundamentais para a Unidade; Carisma; Mística; Espiritualidade do Movimento; Conclusões do Presente Documento; Bibliografia.
+- Player funcional: reproduzir, pausar, continuar, voltar/avançar trecho, velocidade, volume, progresso, tempo, capítulo atual e retomada local.
+- A camada de narração remove numeração técnica e hifenização de fim de linha sem alterar o texto exibido.
+- A narração neural profissional usa o serviço protegido do projeto com a voz masculina Algieba, perfil suave e maduro, em português brasileiro; sem serviço configurado ou em caso de falha, o site informa a limitação e usa somente a voz do dispositivo como alternativa.
+- O parágrafo em reprodução recebe destaque visual.
+- A abertura apresenta um livro em CSS, com opção de pular e suporte a redução de movimento.
+- Interface responsiva, acessível, com contraste adequado e navegação por teclado.

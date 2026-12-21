@@ -1,4 +1,6 @@
 node_modules/
 dist/
-tsconfig.tsbuildinfo
-*.log
+.DS_Store
+.env
+.env.*
+!.env.example

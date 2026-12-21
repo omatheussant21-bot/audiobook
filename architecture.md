@@ -1,20 +1,52 @@
 # Arquitetura e direção visual
 
-## Direção aprovada
-Aplicação de página única em React + TypeScript, entregue pelo Vite e sem backend. O documento será empacotado como conteúdo estático derivado do PDF enviado; preferências e posição de leitura ficam apenas no `localStorage`. A voz é produzida no dispositivo com Web Speech API, sem enviar texto ou áudio a um serviço externo.
+## Direções consideradas
 
-## Design
-- **Movimento:** editorial contemplativo contemporâneo, inspirado em um caderno de leitura espiritual.
-- **Princípios:** leitura sem distrações; informação bibliográfica e origem sempre claras; controles previsíveis; acessibilidade e responsividade acima de efeitos decorativos.
-- **Cores:** papel marfim e tinta verde-petróleo, com dourado discreto como acento; tema noturno reduz brilho e preserva contraste.
-- **Layout:** cabeçalho leve; coluna lateral de capítulos; área central ampla para leitura; painel auxiliar com progresso e configurações, recolhido em telas menores.
-- **Elementos de assinatura:** selo tipográfico circular, linhas editoriais finas, marcadores dourados de capítulo e barra de reprodução persistente.
-- **Interação/animação:** transições suaves e curtas; destaque discreto no parágrafo narrado; respeito a `prefers-reduced-motion`.
-- **Tipografia:** serifada de leitura para títulos e corpo (Lora) combinada a sans-serif neutra (DM Sans) para controles; alternativas locais quando a fonte remota estiver indisponível.
-- **Essência:** um espaço de escuta pessoal para revisitar o documento com calma; sereno, cuidadoso, acessível.
-- **Voz da marca:** acolhedora e direta. Exemplos: “Retome de onde você parou.” / “A leitura em voz alta acontece neste dispositivo.”
-- **Marca:** monograma ENS tipográfico em medalhão, sem insinuar endosso ou marca oficial.
-- **Cor proprietária:** verde profundo `#173f38`.
+- **Livro-objeto editorial** (0,06): uma mesa de leitura com matéria, papel, ritmo lento e navegação lateral.
+- **Capela contemporânea** (0,04): mais atmosfera e silêncio, com foco em contemplação.
+- **Biblioteca noturna** (0,03): contraste profundo e foco em escuta.
 
-## Estrutura
-`src/data/book.json` contém o texto e metadados do documento; `src/App.tsx` compõe navegação, busca e player; `src/styles.css` define temas e layouts; `public/manus-routes.json` lista a rota `/`. Não há autenticação, analytics de uso individual, gravação de áudio ou conta.
+## Escolha
+
+### Movimento de design
+Livro-objeto editorial: um livro digital premium que trata o texto como matéria principal, com vinho profundo, azul-noite, papel quente e dourado fosco.
+
+### Princípios
+1. O conteúdo é protagonista: nenhuma ornamentação compete com a leitura.
+2. Cada interação deve parecer uma ação de livro: abrir, avançar, marcar, retomar.
+3. A escuta é uma camada de companhia, nunca um obstáculo ao texto.
+4. Movimento discreto, com respeito à concentração e à acessibilidade.
+
+### Filosofia de cor
+O azul-noite cria silêncio e profundidade para a abertura; o papel marfim acolhe longas leituras; o vinho assinala capítulos e estados ativos; o dourado fosco funciona como uma nota de orientação, não como decoração.
+
+### Paradigma de layout
+Uma coluna de leitura editorial com navegação de capítulos em trilho lateral, player fixo em forma de mesa de áudio e marcadores de margem. Em telas pequenas, o trilho se transforma em uma barra horizontal rolável.
+
+### Elementos de assinatura
+- Abertura em forma de livro com capa, lombada e páginas em CSS.
+- Marcador dourado de capítulo ativo e linha de progresso no topo.
+- Cartão de narração com estado honesto: voz neural ou voz do dispositivo.
+
+### Interação e animação
+Transições com deslocamento curto, opacidade suave e mudanças de página discretas. A animação inicial dura poucos segundos e pode ser pulada; `prefers-reduced-motion` remove deslocamentos e viradas.
+
+### Narração
+A voz principal é neural, gerada no servidor pelo serviço de fala do projeto com a voz masculina Algieba e estilo de audiobook em português brasileiro. O texto é dividido em blocos curtos respeitando frases, e o navegador recebe somente o áudio; a credencial permanece no servidor. O desenvolvimento local usa o middleware do Vite e o deploy no Vercel usa a função serverless em `api/tts/[...path].js`. A voz local do dispositivo é fallback explícito.
+
+### Tipografia
+Cormorant Garamond para títulos e a assinatura editorial; Source Sans 3 para navegação, metadados e controles. O corpo usa Source Serif 4 via fontes do sistema como fallback, com medida confortável e alto espaçamento.
+
+### Essência
+Um livro digital para ler e escutar um documento de formação espiritual com calma, fidelidade e continuidade.
+
+Personalidade: sereno, rigoroso, acolhedor.
+
+### Voz da marca
+Os títulos são contemplativos e diretos. CTAs são pequenos convites: “Continuar leitura” e “Ouvir este capítulo”.
+
+### Marca
+Um monograma abstrato de três linhas, lembrando lombada, página e caminho, aplicado como selo em vinho e dourado.
+
+### Cor proprietária
+Vinho-oratório `#7A2F3F`, usado apenas nos estados de ação e nos pontos de orientação.
