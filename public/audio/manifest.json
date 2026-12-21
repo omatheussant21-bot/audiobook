@@ -1,0 +1,29 @@
+{
+  "voiceName": "pt-br-storyteller-10",
+  "language": "pt-BR",
+  "trackCount": 22,
+  "files": [
+    "/audio/paragraph-00.mp3",
+    "/audio/paragraph-01.mp3",
+    "/audio/paragraph-02.mp3",
+    "/audio/paragraph-03.mp3",
+    "/audio/paragraph-04.mp3",
+    "/audio/paragraph-05.mp3",
+    "/audio/paragraph-06.mp3",
+    "/audio/paragraph-07.mp3",
+    "/audio/paragraph-08.mp3",
+    "/audio/paragraph-09.mp3",
+    "/audio/paragraph-10.mp3",
+    "/audio/paragraph-11.mp3",
+    "/audio/paragraph-12.mp3",
+    "/audio/paragraph-13.mp3",
+    "/audio/paragraph-14.mp3",
+    "/audio/paragraph-15.mp3",
+    "/audio/paragraph-16.mp3",
+    "/audio/paragraph-17.mp3",
+    "/audio/paragraph-18.mp3",
+    "/audio/paragraph-19.mp3",
+    "/audio/paragraph-20.mp3",
+    "/audio/paragraph-21.mp3"
+  ]
+}

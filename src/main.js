@@ -13,6 +13,8 @@ const state = {
   paragraphElapsed: 0,
   voices: [],
   audio: null,
+  generatedNarrationAvailable: false,
+  generatedTracks: [],
   neuralAvailable: false,
   neuralChunk: 0
 };
@@ -182,6 +184,10 @@ function chooseVoice() {
 }
 
 function updateVoiceNotice() {
+  if (state.generatedNarrationAvailable) {
+    $('#voiceNotice').innerHTML = '<span class="notice__icon">✦</span><span><strong>Narração brasileira ativa.</strong> Voz de narrador preparada para todos os parágrafos do livro.</span>';
+    return;
+  }
   if (state.neuralAvailable) {
     $('#voiceNotice').innerHTML = '<span class="notice__icon">✦</span><span><strong>Narração neural masculina ativa.</strong> Voz Algieba, com timbre suave e leitura preparada para audiobook em português brasileiro.</span>';
     return;
@@ -234,6 +240,31 @@ function playLocalCurrent() {
   window.speechSynthesis.speak(utterance);
 }
 
+function playGeneratedCurrent() {
+  const item = state.flat[state.current];
+  const source = state.generatedTracks[state.current];
+  if (!item || !source) return playLocalCurrent();
+  state.audio?.pause();
+  const audio = new Audio(source);
+  state.audio = audio;
+  audio.playbackRate = state.speed;
+  audio.volume = state.volume;
+  audio.onplay = () => { state.playing = true; state.paused = false; state.paragraphStartedAt = performance.now(); state.paragraphElapsed = 0; updatePlayButton(); updateTimeLabels(); };
+  audio.ontimeupdate = () => { state.paragraphElapsed = audio.currentTime; updateTimeLabels(); };
+  audio.onended = () => { if (state.playing) finishCurrentParagraph(item); };
+  audio.onerror = () => {
+    state.generatedNarrationAvailable = false;
+    state.generatedTracks = [];
+    state.audio = null;
+    updateVoiceNotice();
+    playLocalCurrent();
+  };
+  audio.play().then(() => { $('#playerProgressLabel').textContent = `Trecho ${state.current + 1} de ${state.flat.length}`; }).catch((error) => {
+    console.warn('Generated audiobook audio unavailable, falling back to local voice.', error);
+    audio.onerror?.();
+  });
+}
+
 async function playNeuralCurrent() {
   const item = state.flat[state.current];
   if (!item) return;
@@ -275,21 +306,22 @@ async function playNeuralCurrent() {
 }
 
 function speakCurrent() {
-  if (state.neuralAvailable) playNeuralCurrent();
+  if (state.generatedNarrationAvailable) playGeneratedCurrent();
+  else if (state.neuralAvailable) playNeuralCurrent();
   else playLocalCurrent();
 }
 
 function play() {
   if (state.paused) {
-    if (state.neuralAvailable && state.audio) state.audio.play();
+    if ((state.generatedNarrationAvailable || state.neuralAvailable) && state.audio) state.audio.play();
     else window.speechSynthesis?.resume();
     state.playing = true; state.paused = false; updatePlayButton(); return;
   }
-  if (!state.neuralAvailable && !('speechSynthesis' in window)) return;
+  if (!state.generatedNarrationAvailable && !state.neuralAvailable && !('speechSynthesis' in window)) return;
   state.playing = true; speakCurrent();
 }
 function pause() {
-  if (state.neuralAvailable && state.audio) state.audio.pause();
+  if ((state.generatedNarrationAvailable || state.neuralAvailable) && state.audio) state.audio.pause();
   else if ('speechSynthesis' in window) window.speechSynthesis.pause();
   else return;
   state.paused = true; state.playing = false; updatePlayButton();
@@ -319,7 +351,7 @@ function wireControls() {
   $('#forwardParagraph').addEventListener('click', () => jump(1));
   $('#audioProgress').addEventListener('input', (event) => {
     const index = Math.round((Number(event.target.value) / 100) * (state.flat.length - 1));
-    window.speechSynthesis?.cancel(); state.playing = false; state.paused = false; setCurrent(index, true); updatePlayButton();
+    window.speechSynthesis?.cancel(); state.audio?.pause(); state.audio = null; state.playing = false; state.paused = false; setCurrent(index, true); updatePlayButton();
   });
   $('#speedSelect').value = String(state.speed);
   $('#speedSelect').addEventListener('change', (event) => { state.speed = Number(event.target.value); localStorage.setItem('carisma-speed', String(state.speed)); if (state.audio) state.audio.playbackRate = state.speed; buildFlatIndex(); setCurrent(state.current); });
@@ -345,6 +377,19 @@ async function init() {
   const data = await response.json();
   state.chapters = data.chapters;
   buildFlatIndex();
+  try {
+    const audioResponse = await fetch('/audio/manifest.json');
+    if (audioResponse.ok) {
+      const manifest = await audioResponse.json();
+      const validFiles = Array.isArray(manifest.files) && manifest.files.length === state.flat.length && manifest.files.every((file) => /^\/audio\/paragraph-\d{2}\.mp3$/.test(file));
+      if (validFiles) {
+        state.generatedTracks = manifest.files;
+        state.generatedNarrationAvailable = true;
+      }
+    }
+  } catch (error) {
+    console.info('Generated narration manifest unavailable; browser voice fallback remains active.', error);
+  }
   renderNav(); renderChapters(); wireControls(); setCurrent(state.current); updateChapterUI();
   document.documentElement.classList.toggle('reduced-motion', state.reducedMotion);
   $('#reduceMotion').setAttribute('aria-pressed', String(state.reducedMotion));
