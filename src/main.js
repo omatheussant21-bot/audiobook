@@ -129,7 +129,7 @@ function renderChapters() {
 
   const revealObserver = new IntersectionObserver((entries) => entries.forEach((entry) => {
     if (entry.isIntersecting) entry.target.classList.add('is-visible');
-  }), { threshold: 0.08 });
+  }), { threshold: 0 });
   document.querySelectorAll('.section-reveal').forEach((element) => revealObserver.observe(element));
 
   const chapterObserver = new IntersectionObserver((entries) => {
